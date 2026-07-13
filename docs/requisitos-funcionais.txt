@@ -1,0 +1,27 @@
+Código	Requisito Funcional
+RF01	O sistema deve permitir que usuários realizem cadastro utilizando nome, e-mail e senha.
+RF02	O sistema deve permitir que usuários realizem login utilizando e-mail e senha.
+RF03	O sistema deve permitir que usuários encerrem sua sessão (logout).
+RF04	O sistema deve permitir ao organizador criar eventos.
+RF05	O sistema deve permitir definir a categoria do evento durante sua criação.
+RF06	O sistema deve permitir personalizar o tema do evento de acordo com a categoria ou manualmente.
+RF07	O sistema deve permitir cadastrar participantes.
+RF08	O sistema deve permitir cadastrar itens comprados para o evento.
+RF09	O sistema deve permitir informar quais itens cada participante levará ao evento.
+RF10	O sistema deve permitir criar grupos de consumo.
+RF11	O sistema deve registrar o consumo dos participantes.
+RF12	O sistema deve permitir alterar exceções de consumo dos participantes ou grupos.
+RF13	O sistema deve permitir escolher a forma de divisão das despesas do evento.
+RF14	O sistema deve permitir aplicar juros sobre o valor final das despesas.
+RF15	O sistema deve permitir aplicar taxa de desperdício sobre as despesas do evento.
+RF16	O sistema deve calcular automaticamente o valor devido por cada participante.
+RF17	O sistema deve calcular automaticamente o lucro ou prejuízo do evento.
+RF18	O sistema deve informar o valor que cada participante deverá pagar.
+RF19	O sistema deve permitir selecionar uma forma de pagamento (PIX, cartão ou dinheiro).
+RF20	O sistema deve gerar um comprovante das despesas em formato PDF.
+RF21	O sistema deve exibir um ranking dos participantes que mais gastaram.
+RF22	O sistema deve manter um histórico dos eventos realizados para consulta futura.
+RF23	O sistema deve considerar, por padrão, que todos os participantes consumiram todos os itens cadastrados.
+RF24	O sistema deve permitir alterar as exceções de consumo, registrando quais participantes ou grupos consumiram determinados itens.
+RF25	O sistema deve permitir realizar a divisão das despesas de forma igualitária entre todos os participantes ou conforme o consumo individual.
+RF26	O sistema deve alterar automaticamente o tema da interface conforme a categoria do evento selecionada e permitir personalização quando a categoria for "Outro".

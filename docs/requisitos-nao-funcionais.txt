@@ -1,0 +1,27 @@
+Código	Requisito Não Funcional
+RNF01	O sistema deverá possuir uma interface moderna, sofisticada e intuitiva, seguindo a identidade visual da Xiru Events.
+RNF02	O sistema deverá utilizar como tema padrão as cores preto e dourado.
+RNF03	O sistema deverá alterar automaticamente o tema conforme a categoria do evento selecionada.
+RNF04	O sistema deverá permitir a personalização completa das cores quando a categoria do evento for "Outro".
+RNF05	O sistema deverá possuir animações suaves durante a navegação.
+RNF06	O sistema deverá utilizar ícones refinados e elementos visuais relacionados a eventos.
+RNF07	O sistema deverá proporcionar uma experiência agradável e intuitiva ao usuário.
+RNF08	O sistema deverá organizar as informações de forma clara para facilitar consultas.
+RNF09	O sistema deverá garantir que todos os cálculos financeiros sejam corretos e consistentes.
+RNF10	O sistema deverá preservar a integridade dos dados cadastrados durante todas as operações.
+RNF11	O cálculo do valor devido deverá ser realizado rapidamente, mesmo em eventos com muitos participantes.
+RNF12	O sistema deverá responder rapidamente às consultas de eventos, participantes e despesas.
+RNF13	O sistema deverá suportar eventos com grande quantidade de participantes, itens e registros de consumo sem perda significativa de desempenho.
+RNF14	O sistema deverá permanecer disponível durante sua utilização, evitando interrupções inesperadas.
+RNF15	Apenas usuários autorizados deverão poder alterar informações dos eventos.
+RNF16	O sistema deverá validar os dados informados antes de realizar qualquer cadastro ou alteração.
+RNF17	Todos os valores monetários deverão ser tratados com precisão de duas casas decimais.
+RNF18	O sistema deverá funcionar corretamente nos principais navegadores modernos (Chrome, Edge e Firefox).
+RNF19	A interface deverá adaptar-se corretamente a diferentes resoluções de tela.
+RNF20	Os comprovantes em PDF deverão ser gerados com layout organizado e legível.
+RNF21	O código do sistema deverá ser organizado para facilitar futuras manutenções e atualizações.
+RNF22	Todos os componentes da interface deverão seguir um padrão visual consistente com a identidade da Xiru Events.
+RNF23	Os eventos cadastrados deverão permanecer armazenados mesmo após o encerramento da aplicação.
+RNF24	Rankings, históricos e valores calculados deverão permanecer sincronizados com os dados cadastrados.
+RNF25	Os textos da interface deverão possuir tamanho e contraste adequados para facilitar a leitura.
+RNF26	O sistema deverá permitir a inclusão de novas categorias de eventos sem necessidade de grandes alterações em sua estrutura.

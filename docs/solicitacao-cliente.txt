@@ -1,0 +1,45 @@
+Xiru Events – Solicitação do Cliente
+A Xiru Events é uma empresa que organiza e participa frequentemente de diversos tipos
+de eventos, como churrascos, aniversários, casamentos, festas de formatura,
+confraternizações, jantares e viagens. Atualmente, o controle dos gastos é feito de forma
+manual, o que gera dúvidas sobre quem comprou cada item, quem consumiu o quê e
+quanto cada participante deve pagar ao final do evento. Por isso, precisamos de um sistema
+que torne todo esse processo simples, organizado, elegante e confiável.
+O sistema deve permitir criar diferentes tipos de eventos, possibilitando cadastrar a
+categoria (como churrasco, aniversário, casamento, confraternização ou outro tipo
+personalizado), além de registrar informações básicas de cada evento para facilitar sua
+organização e consulta posteriormente.
+Também deve ser possível cadastrar todos os participantes do evento e registrar os itens
+comprados, informando quem realizou cada compra, o valor pago e o preço original de cada
+item. Além disso, cada participante poderá informar quais itens levará para o evento,
+permitindo um controle completo das contribuições.
+Para facilitar o uso em eventos com muitos participantes, o sistema deverá considerar que
+todos os participantes consumiram os itens por padrão. O organizador poderá alterar
+apenas as exceções, como bebidas alcoólicas, sobremesas ou itens específicos
+consumidos por poucas pessoas. Também deverá ser possível criar grupos de consumo
+(como Todos, Bebem álcool, Vegetarianos, Crianças ou grupos personalizados),
+permitindo selecionar um grupo inteiro ao invés de marcar participante por participante.
+O sistema deverá registrar quais itens foram consumidos por cada participante ou grupo
+para que o cálculo seja o mais justo possível. Também deve permitir diferentes formas de
+divisão das despesas, seja pelo consumo individual ou pela divisão igual entre todos os
+participantes.
+Além do cálculo básico, o sistema deverá permitir aplicar aumentos por juros e por
+desperdício, além de calcular automaticamente se o evento teve lucro ou prejuízo com base
+nas despesas e valores arrecadados.
+Ao final do evento, o sistema deverá informar quanto cada participante deve pagar, oferecer
+diferentes formas de pagamento (como PIX, cartão e dinheiro), gerar um comprovante das
+despesas em PDF, exibir um ranking de quem mais gastou e manter um histórico de todos
+os eventos realizados para futuras consultas.
+A identidade visual deve transmitir sofisticação e exclusividade, seguindo o padrão da Xiru
+Events. O tema padrão deve utilizar preto e dourado, com um design moderno, elegante e
+premium, inspirado em empresas de organização de eventos. O sistema deve possuir
+animações suaves, ícones refinados e elementos visuais que remetam a celebrações e
+eventos, proporcionando uma experiência agradável ao usuário.
+Além disso, o sistema deverá alterar automaticamente seu tema conforme o tipo de evento
+selecionado. Por exemplo, em Aniversário, poderá utilizar uma combinação de branco,
+azul e rosa, criando um ambiente mais festivo. Em Casamento, poderá usar tons claros,
+branco e dourado para transmitir elegância. Em Churrasco, poderá utilizar cores mais
+quentes e elementos relacionados ao evento. Caso o usuário escolha a categoria "Outro",
+o sistema deverá permitir personalizar completamente o tema, escolhendo as cores
+principais, secundárias e de destaque para criar uma identidade visual exclusiva para
+aquele evento.

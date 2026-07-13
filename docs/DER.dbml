@@ -1,0 +1,222 @@
+Project XiruEvents {
+  database_type: 'PostgreSQL'
+  Note: 'DER oficial do Xiru Events, derivado das migrations em supabase/migrations.'
+}
+
+Table auth.users {
+  id uuid [pk, not null]
+
+  Note: 'Tabela gerenciada pelo Supabase Auth. Está representada apenas para documentar as chaves estrangeiras do schema public.'
+}
+
+Table profiles {
+  id uuid [pk, not null]
+  name text [not null]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table events {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organizer_id uuid [not null]
+  name text [not null]
+  category text [not null]
+  theme_color text [not null, default: '#C9A646']
+  theme_secondary text [not null, default: '#8B6B2B']
+  theme_accent text [not null, default: '#F0C86A']
+  location text
+  event_date date [not null]
+  expected_participants integer [not null, default: 0, check: `expected_participants >= 0`]
+  division_method text [not null, default: 'by_consumption', check: `division_method IN ('by_consumption', 'equal')`]
+  status text [not null, default: 'open', check: `status IN ('open', 'closed')`]
+  closed_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (id, organizer_id) [unique, name: 'events_id_organizer_unique']
+  }
+}
+
+Table event_participants {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  event_id uuid [not null]
+  name text [not null]
+  email text
+  phone text
+  status text [not null, default: 'confirmed', check: `status IN ('pending', 'confirmed')`]
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (event_id, id) [unique, name: 'event_participants_event_id_id_unique']
+  }
+}
+
+Table items_to_bring {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  event_id uuid [not null]
+  participant_id uuid
+  name text [not null]
+  quantity numeric(12,2) [not null, default: 1, check: `quantity > 0`]
+  contribution_value numeric(12,2) [not null, default: 0, check: `contribution_value >= 0`]
+  status text [not null, default: 'pending', check: `status IN ('pending', 'confirmed', 'delivered')`]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+
+  Note: 'Se contribution_value for maior que zero, participant_id é obrigatório. Só itens entregues reduzem a dívida; o abatimento é limitado ao saldo devedor e não gera valor a receber.'
+}
+
+Table purchases {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  event_id uuid [not null]
+  participant_id uuid [not null]
+  name text [not null]
+  quantity numeric(12,2) [not null, default: 1, check: `quantity > 0`]
+  unit_value numeric(12,2) [not null, check: `unit_value >= 0`]
+  total_value numeric(12,2) [not null, check: `total_value >= 0`]
+  original_unit_value numeric(12,2) [check: `original_unit_value IS NULL OR original_unit_value >= 0`]
+  purchased_at timestamptz [not null, default: `now()`]
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (event_id, id) [unique, name: 'purchases_event_id_id_unique']
+  }
+
+  Note: 'total_value é calculado pelo banco a partir de quantity × unit_value.'
+}
+
+Table consumption_groups {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  event_id uuid [not null]
+  name text [not null]
+  description text
+  kind text [not null, default: 'custom', check: `kind IN ('default', 'custom')`]
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (event_id, id) [unique, name: 'consumption_groups_event_id_id_unique']
+    (event_id, `lower(name)`) [unique, name: 'consumption_groups_event_name_unique']
+  }
+}
+
+Table consumption_group_members {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  event_id uuid [not null]
+  group_id uuid [not null]
+  participant_id uuid [not null]
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (group_id, participant_id) [unique, name: 'consumption_group_members_unique']
+  }
+}
+
+Table purchase_consumers {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  event_id uuid [not null]
+  purchase_id uuid [not null]
+  participant_id uuid [not null]
+  source_group_id uuid
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (purchase_id, participant_id) [unique, name: 'purchase_consumers_unique']
+  }
+}
+
+Table event_financial_adjustments {
+  event_id uuid [pk, not null]
+  interest_percent numeric(7,2) [not null, default: 0, check: `interest_percent BETWEEN 0 AND 100`]
+  waste_percent numeric(7,2) [not null, default: 0, check: `waste_percent BETWEEN 0 AND 100`]
+  updated_at timestamptz [not null, default: `now()`]
+}
+
+Table simulated_payments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  event_id uuid [not null]
+  payer_id uuid [not null]
+  receiver_id uuid
+  value numeric(12,2) [not null, check: `value > 0`]
+  method text [not null, check: `method IN ('PIX', 'Cartão', 'Dinheiro')`]
+  status text [not null, default: 'paid', check: `status IN ('pending', 'paid')`]
+  paid_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Ref fk_profiles_auth_user {
+  profiles.id - auth.users.id [delete: cascade]
+}
+
+Ref fk_events_organizer {
+  events.organizer_id > auth.users.id [delete: cascade]
+}
+
+Ref fk_participants_event {
+  event_participants.event_id > events.id [delete: cascade]
+}
+
+Ref fk_items_event {
+  items_to_bring.event_id > events.id [delete: cascade]
+}
+
+Ref fk_items_participant {
+  items_to_bring.participant_id > event_participants.id [delete: set null]
+}
+
+Ref fk_purchases_event {
+  purchases.event_id > events.id [delete: cascade]
+}
+
+Ref fk_purchases_buyer {
+  purchases.participant_id > event_participants.id [delete: cascade]
+}
+
+Ref fk_groups_event {
+  consumption_groups.event_id > events.id [delete: cascade]
+}
+
+Ref fk_group_members_event {
+  consumption_group_members.event_id > events.id [delete: cascade]
+}
+
+Ref fk_group_members_group {
+  consumption_group_members.group_id > consumption_groups.id [delete: cascade]
+}
+
+Ref fk_group_members_participant {
+  consumption_group_members.participant_id > event_participants.id [delete: cascade]
+}
+
+Ref fk_purchase_consumers_event {
+  purchase_consumers.event_id > events.id [delete: cascade]
+}
+
+Ref fk_purchase_consumers_purchase {
+  purchase_consumers.purchase_id > purchases.id [delete: cascade]
+}
+
+Ref fk_purchase_consumers_participant {
+  purchase_consumers.participant_id > event_participants.id [delete: cascade]
+}
+
+Ref fk_purchase_consumers_source_group {
+  purchase_consumers.source_group_id > consumption_groups.id [delete: set null]
+}
+
+Ref fk_financial_adjustments_event {
+  events.id - event_financial_adjustments.event_id [delete: cascade]
+}
+
+Ref fk_payments_event {
+  simulated_payments.event_id > events.id [delete: cascade]
+}
+
+Ref fk_payments_payer {
+  simulated_payments.payer_id > event_participants.id [delete: cascade]
+}
+
+Ref fk_payments_receiver {
+  simulated_payments.receiver_id > event_participants.id [delete: set null]
+}
+
+// Integridade adicional aplicada no PostgreSQL por chaves compostas:
+// items_to_bring, purchases, consumption_group_members, purchase_consumers e
+// simulated_payments exigem que os participantes, grupos e compras pertençam ao mesmo evento.
