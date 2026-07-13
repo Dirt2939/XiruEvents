@@ -1,0 +1,24 @@
+{
+  "name": "xiru-events",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "db:migrate": "node scripts/apply-migrations.js",
+    "db:validate": "node scripts/validate-database.js",
+    "db:verify:fresh": "node scripts/verify-fresh-migrations.js",
+    "demo:enrich": "node scripts/enrich-demo-events.js",
+    "demo:catalog": "node scripts/reconcile-demo-catalog.js",
+    "seed": "node scripts/seed-demo-user.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.110.2",
+    "pg": "^8.22.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

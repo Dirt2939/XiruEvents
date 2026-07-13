@@ -2,6 +2,8 @@
 
 Sistema acadêmico para organizar eventos e dividir despesas entre participantes. O Xiru Events centraliza pessoas, compras, grupos de consumo, itens a levar, pagamentos simulados, ajustes financeiros, fechamento e comprovante em PDF.
 
+Aplicação publicada: [xiru-events.vercel.app](https://xiru-events.vercel.app).
+
 ## Stack
 
 - HTML, CSS e JavaScript com módulos ES.
@@ -65,6 +67,10 @@ npm start
 5. Abra [http://localhost:3000](http://localhost:3000).
 
 Sem Supabase configurado, a aplicação abre apenas em modo de prévia visual, sem persistência.
+
+## Publicação
+
+A versão pública é hospedada em [xiru-events.vercel.app](https://xiru-events.vercel.app). Na Vercel, configure apenas `SUPABASE_URL` e `SUPABASE_ANON_KEY` para produção. As variáveis `SUPABASE_SERVICE_ROLE_KEY` e `DATABASE_URL` são exclusivas dos scripts administrativos locais e não devem ser publicadas.
 
 ## Dados demo
 
