@@ -24,8 +24,8 @@ export async function renderLoginPage() {
       <div class="auth-panel">
         <form class="panel panel-pad stack auth-card" id="auth-form">
           <div class="stack-sm text-center">
-            <h2 class="title-md">Bem-vindo ao Xiru Events</h2>
-            <p class="gold">Entre para gerenciar seus eventos com clareza e controle.</p>
+            <h2 class="title-md" id="auth-title">Bem-vindo ao Xiru Events</h2>
+            <p class="gold" id="auth-subtitle">Entre para gerenciar seus eventos com clareza e controle.</p>
           </div>
 
           <hr />
@@ -50,33 +50,78 @@ export async function renderLoginPage() {
             <span class="gold">Esqueci minha senha</span>
           </div>
 
-          <button class="btn btn-primary" type="submit">Entrar</button>
-          <button class="btn btn-secondary" type="button" id="signup-button">Criar conta</button>
+          <button class="btn btn-primary" id="auth-submit" type="submit">Entrar</button>
+          <button class="btn btn-secondary" type="button" id="auth-mode-toggle">Criar conta</button>
           <p class="muted text-center" id="auth-message">Organize eventos, despesas e pagamentos em um só lugar.</p>
         </form>
       </div>
     </section>
   `);
 
-  qs('#auth-form').addEventListener('submit', async (event) => {
+  let isSignup = false;
+  const form = qs('#auth-form');
+  const message = qs('#auth-message');
+  const submitButton = qs('#auth-submit');
+  const modeToggle = qs('#auth-mode-toggle');
+  const nameField = qs('#name');
+  const signupField = qs('.signup-only');
+
+  function setMode(signup) {
+    isSignup = signup;
+    signupField.hidden = !signup;
+    nameField.required = signup;
+    qs('#auth-title').textContent = signup ? 'Crie sua conta' : 'Bem-vindo ao Xiru Events';
+    qs('#auth-subtitle').textContent = signup
+      ? 'Informe seus dados para começar a organizar seus eventos.'
+      : 'Entre para gerenciar seus eventos com clareza e controle.';
+    submitButton.textContent = signup ? 'Criar conta' : 'Entrar';
+    modeToggle.textContent = signup ? 'Já tenho uma conta' : 'Criar conta';
+    message.textContent = signup
+      ? 'Use um e-mail real e uma senha com pelo menos 8 caracteres.'
+      : 'Organize eventos, despesas e pagamentos em um só lugar.';
+  }
+
+  function authErrorMessage(error) {
+    if (error?.code === 'email_address_invalid') {
+      return 'Informe um e-mail válido. Endereços de exemplo ou teste não são aceitos pelo Supabase.';
+    }
+    if (error?.code === 'email_exists') return 'Este e-mail já possui uma conta. Entre com sua senha.';
+    if (error?.code === 'email_not_confirmed') return 'Confirme o e-mail enviado antes de entrar.';
+    if (error?.code === 'invalid_credentials') return 'E-mail ou senha incorretos.';
+    return error?.message || 'Não foi possível concluir a autenticação. Tente novamente.';
+  }
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = formData(event.currentTarget);
-    await signIn(data.email, data.password);
-    window.XiruNavigate('/dashboard');
+    const email = String(data.email || '').trim().toLowerCase();
+    const password = String(data.password || '');
+
+    submitButton.disabled = true;
+    modeToggle.disabled = true;
+    message.textContent = isSignup ? 'Criando conta...' : 'Entrando...';
+
+    try {
+      if (isSignup) {
+        const result = await signUp(String(data.name || '').trim(), email, password);
+        if (!result.session) {
+          message.textContent = 'Conta criada. Confirme o e-mail enviado para poder entrar.';
+          return;
+        }
+      } else {
+        await signIn(email, password);
+      }
+      window.XiruNavigate('/dashboard');
+    } catch (error) {
+      message.textContent = authErrorMessage(error);
+    } finally {
+      submitButton.disabled = false;
+      modeToggle.disabled = false;
+    }
   });
 
-  qs('#signup-button').addEventListener('click', async () => {
-    const nameField = qs('#name');
-    const signupField = qs('.signup-only');
-    if (signupField.hidden) {
-      signupField.hidden = false;
-      nameField.required = true;
-      nameField.focus();
-      qs('#auth-message').textContent = 'Informe seu nome, e-mail e senha para criar a conta.';
-      return;
-    }
-    const data = formData(qs('#auth-form'));
-    await signUp(data.name, data.email, data.password);
-    window.XiruNavigate('/dashboard');
+  modeToggle.addEventListener('click', () => {
+    setMode(!isSignup);
+    if (isSignup) nameField.focus();
   });
 }

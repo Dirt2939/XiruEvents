@@ -24,7 +24,7 @@ export async function signUp(name, email, password) {
     options: { data: { name } }
   });
   if (error) throw error;
-  return data.user;
+  return data;
 }
 
 export async function signOut() {
