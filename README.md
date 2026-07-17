@@ -4,6 +4,8 @@ Sistema acadêmico para organizar eventos e dividir despesas entre participantes
 
 Aplicação publicada: [xiru-events.vercel.app](https://xiru-events.vercel.app).
 
+Apresentação publicada: [xiru-events.canva](https://canva.link/2dfewdnz8c9ijga)
+
 ## Stack
 
 - HTML, CSS e JavaScript com módulos ES.
